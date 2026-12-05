@@ -1,1 +1,1 @@
-{ "name": "wedoonline-lead", "private": true, "type": "module", "main": "index.mjs", "dependencies": { "nodemailer": "^6.9.0" } }
+{ "name": "wedoonline-lead", "private": true, "type": "module", "main": "index.mjs", "scripts": { "start": "node server.mjs" }, "engines": { "node": ">=20" }, "dependencies": { "nodemailer": "^6.9.0" } }
