@@ -1,0 +1,22 @@
+---
+import site from '../../content/site.json';
+import SectionTitle from './SectionTitle.astro';
+import { typo } from '../lib/typo';
+const render = (a: string) => typo(a).replace(/\[уточнить:?([^\]]*)\]/g, '<span class="todo">[уточнить:$1]</span>');
+---
+<section id="faq" class="py-16 sm:py-24">
+  <div class="mx-auto max-w-3xl px-4">
+    <SectionTitle title={site.faq.title} center />
+    <div class="space-y-3">
+      {site.faq.items.map((f) => (
+        <details class="glass reveal group rounded-3xl px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold">
+            {f.q}
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 text-muted" set:html={render(f.a)} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import site from '../../content/site.json';
+import CookieBanner from '../components/CookieBanner.astro';
+import unbCyr from '@fontsource-variable/unbounded/files/unbounded-cyrillic-wght-normal.woff2?url';
+import manCyr from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
+
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const { title = site.seo.title, description = site.seo.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <slot name="head" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={unbCyr} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manCyr} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Алла Богорятских — ИИ-агенты и автоматизация для экспертов и бизнеса" />
+    <meta property="og:site_name" content={site.seo.siteName} />
+    <meta name="author" content="Алла Богорятских" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+    {site.seo.verification.yandex && <meta name="yandex-verification" content={site.seo.verification.yandex} />}
+    {site.seo.verification.google && <meta name="google-site-verification" content={site.seo.verification.google} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh overflow-x-hidden">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">К содержанию</a>
+    <slot />
+    <CookieBanner />
+    <script>
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      document.addEventListener('click', (e) => {
+        const t = (e.target as HTMLElement).closest('a');
+        if (!t) return;
+        if (t.dataset.topic) window.dispatchEvent(new CustomEvent('lead:prefill', { detail: { topic: t.dataset.topic } }));
+        if (t.dataset.goal || /t\.me\//.test(t.href)) {
+          const w = window as any;
+          if (typeof w.ym === 'function' && w.__ymId) w.ym(w.__ymId, 'reachGoal', 'telegram_click');
+        }
+      });
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+        const dark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', dark);
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      }));
+    </script>
+  </body>
+</html>

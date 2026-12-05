@@ -1,0 +1,12 @@
+---
+import site from '../../content/site.json';
+import SectionTitle from './SectionTitle.astro';
+import Calculator from '../islands/Calculator';
+const c = site.calculator;
+---
+<section id="calculator" class="py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4">
+    <SectionTitle title={c.title} subtitle={c.subtitle} />
+    <div class="reveal"><Calculator client:visible tasks={c.tasks} rate={c.rate} rateNote={c.rateNote} cta={c.cta} /></div>
+  </div>
+</section>

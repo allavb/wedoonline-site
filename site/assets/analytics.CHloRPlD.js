@@ -1,0 +1,1 @@
+function e(e){let t=window;typeof t.ym==`function`&&t.__ymId&&t.ym(t.__ymId,`reachGoal`,e)}function t(e){window.dispatchEvent(new CustomEvent(`lead:prefill`,{detail:e}))}export{e as n,t};
