@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Bento from '../components/Bento.astro';
+import StickyTelegram from '../components/StickyTelegram.astro';
+---
+<Base>
+  <Header />
+  <main id="main" class="pb-24 md:pb-0">
+    <Hero />
+    <Bento />
+    <!-- Следующие блоки: Знакомо?, Направления, Когда обращаются, Калькулятор, Услуги, Как это работает, Квиз, Обо мне, Кейсы, FAQ, Контакты -->
+    <section id="contact" class="mx-auto max-w-6xl px-4 py-24 text-center text-muted">
+      <span class="todo">[в работе: блоки 5.3–5.13 и форма заявки]</span>
+    </section>
+  </main>
+  <StickyTelegram />
+</Base>

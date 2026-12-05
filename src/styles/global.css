@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "@fontsource-variable/unbounded";
+@import "@fontsource-variable/manrope";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Палитра A «Электрический синий». Меняйте цвета здесь — они применятся ко всему сайту. */
+:root {
+  --bg: #f7f8fc;
+  --surface: rgba(255, 255, 255, 0.66);
+  --surface-solid: #ffffff;
+  --border: rgba(28, 31, 38, 0.08);
+  --text: #1c1f26;
+  --muted: #5b6170;
+  --accent: #3b5bfd;
+  --accent-strong: #2f4be0;
+  --accent-soft: #e8ecff;
+  --accent-text: #ffffff;
+  --glow-1: #e8ecff;
+  --glow-2: #f3eeff;
+  --grid-line: rgba(59, 91, 253, 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e1117;
+  --surface: rgba(22, 26, 34, 0.7);
+  --surface-solid: #161a22;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eef0f6;
+  --muted: #9aa1b2;
+  --accent: #6d86ff;
+  --accent-strong: #8197ff;
+  --accent-soft: rgba(109, 134, 255, 0.14);
+  --accent-text: #0e1117;
+  --glow-1: rgba(59, 91, 253, 0.22);
+  --glow-2: rgba(140, 90, 255, 0.14);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  color-scheme: dark;
+}
+
+@theme {
+  --font-display: "Unbounded Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--accent-text);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+@layer components { .font-display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; } }
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 40%, transparent 75%);
+}
+
+.glow {
+  background:
+    radial-gradient(40% 50% at 75% 30%, var(--glow-1), transparent 70%),
+    radial-gradient(35% 45% at 20% 70%, var(--glow-2), transparent 70%);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border-radius: 999px; padding: .9rem 1.5rem; font-weight: 600;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn-primary { background: var(--accent); color: var(--accent-text); box-shadow: 0 8px 24px -8px var(--accent); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px var(--accent); }
+.btn-ghost { border: 1px solid var(--border); background: var(--surface); }
+.btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent); }
+.btn .arrow { transition: transform .2s ease; }
+.btn:hover .arrow { transform: translateX(3px); }
+
+.card-hover { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.card-hover:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 20px 40px -24px color-mix(in srgb, var(--accent) 50%, transparent); }
+
+/* Появление блоков при скролле */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Заглушка [уточнить] — видна специально */
+.todo {
+  display: inline-block; font-size: .8rem; font-family: ui-monospace, monospace;
+  padding: .15rem .5rem; border-radius: .4rem;
+  background: #fff4d6; color: #7a5600; border: 1px dashed #e0b040;
+}
+.dark .todo { background: rgba(224, 176, 64, .12); color: #f0cc70; }
+
+@keyframes typing { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+.typing span { animation: typing 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; }
+.typing span:nth-child(3) { animation-delay: .4s; }
+
+@keyframes msg-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.msg-in { animation: msg-in .45s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

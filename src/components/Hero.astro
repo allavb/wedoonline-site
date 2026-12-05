@@ -1,0 +1,58 @@
+---
+import site from '../../content/site.json';
+import DemoChat from '../islands/DemoChat';
+import { typo } from '../lib/typo';
+const h = site.hero;
+---
+<section class="relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 lg:pb-24">
+  <div class="glow absolute inset-0 -z-10" data-parallax aria-hidden="true"></div>
+  <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
+    <div>
+      <p class="mb-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent sm:text-[13px]">{h.eyebrow}</p>
+      <h1 class="font-display text-[32px] font-normal leading-[1.14] [text-wrap:balance] sm:text-[46px] lg:text-[56px]" set:html={typo(h.title)} />
+      <p class="mt-6 max-w-xl text-[17px] text-muted sm:text-[19px]" set:html={typo(h.subtitle)} />
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={h.primaryCta.href} class="btn btn-primary">{h.primaryCta.label} <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={h.secondaryCta.href} class="btn btn-ghost">{h.secondaryCta.label} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+      <!-- Фото Аллы: пока заглушка. Положите фото в src/assets и укажите путь в content/site.json → hero.photo -->
+      <div class="glass absolute -top-6 -left-4 z-10 hidden w-44 overflow-hidden rounded-3xl sm:block lg:-left-16" data-parallax-slow>
+        <div class="grid aspect-[4/5] place-items-center bg-gradient-to-br from-accent-soft to-transparent p-3 text-center">
+          <div>
+            <div class="font-display mx-auto mb-2 grid size-14 place-items-center rounded-full bg-accent text-lg text-on-accent">АБ</div>
+            <span class="todo">[уточнить: фото Аллы]</span>
+          </div>
+        </div>
+      </div>
+      <div class="mb-4 flex items-center gap-3 sm:hidden">
+        <div class="font-display grid size-12 place-items-center rounded-full bg-accent text-on-accent">АБ</div>
+        <div class="leading-tight"><div class="font-semibold">Алла Богорятских</div><span class="todo">[уточнить: фото Аллы]</span></div>
+      </div>
+      <div class="sm:pl-24 lg:pl-28">
+        <DemoChat client:visible {...site.demoChat} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fast = document.querySelector<HTMLElement>('[data-parallax]');
+    const slow = document.querySelector<HTMLElement>('[data-parallax-slow]');
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.min(scrollY, 800);
+        if (fast) fast.style.transform = `translateY(${y * 0.25}px)`;
+        if (slow) slow.style.transform = `translateY(${y * -0.06}px)`;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+</script>
