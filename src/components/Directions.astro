@@ -1,0 +1,38 @@
+---
+import site from '../../content/site.json';
+import SectionTitle from './SectionTitle.astro';
+import { Bot, Workflow, LayoutDashboard, Megaphone } from 'lucide-preact';
+import { typo } from '../lib/typo';
+const icons: Record<string, any> = { agents: Bot, automation: Workflow, dashboards: LayoutDashboard, content: Megaphone };
+const [main, ...rest] = site.directions.items;
+const MainIcon = icons[main.key];
+---
+<section id="directions" class="py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4">
+    <SectionTitle title={site.directions.title} />
+    <div class="grid gap-4 lg:grid-cols-3">
+      <article class="reveal card-hover relative overflow-hidden rounded-[28px] bg-accent p-7 text-on-accent sm:p-9 lg:row-span-3 lg:col-span-2">
+        <div class="absolute -top-24 -right-24 size-80 rounded-full bg-white/15 blur-3xl" aria-hidden="true"></div>
+        <span class="inline-grid size-12 place-items-center rounded-2xl bg-white/20"><MainIcon size={24} strokeWidth={1.8} aria-hidden="true" /></span>
+        <h3 class="font-display mt-6 text-[26px] sm:text-[34px]">{main.title}</h3>
+        <p class="mt-4 max-w-xl text-[17px] opacity-90 sm:text-[19px]" set:html={typo(main.text)} />
+        <ul class="mt-8 flex flex-wrap gap-2">
+          {main.tags?.map((t) => <li class="rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[14px]">{t}</li>)}
+        </ul>
+        <a href="#contact" data-topic="ИИ-агент под ключ" class="btn mt-10 bg-white text-[#1c1f26] hover:-translate-y-0.5">Обсудить агента <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+      {rest.map((d, i) => {
+        const Icon = icons[d.key];
+        return (
+          <article class="glass card-hover reveal flex gap-4 rounded-[28px] p-6" style={`transition-delay:${(i + 1) * 80}ms`}>
+            <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent"><Icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+            <div>
+              <h3 class="font-display text-[18px]">{d.title}</h3>
+              <p class="mt-2 text-[15px] text-muted" set:html={typo(d.text)} />
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

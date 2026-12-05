@@ -3,17 +3,48 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Bento from '../components/Bento.astro';
+import Pain from '../components/Pain.astro';
+import Directions from '../components/Directions.astro';
+import When from '../components/When.astro';
+import CalculatorSection from '../components/CalculatorSection.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import QuizSection from '../components/QuizSection.astro';
+import About from '../components/About.astro';
+import Cases from '../components/Cases.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
 import StickyTelegram from '../components/StickyTelegram.astro';
+import site from '../../content/site.json';
+
+const strip = (s: string) => s.replace(/\s*\[уточнить[^\]]*\]/g, '').trim();
+const url = 'https://wedoonline.ru/';
+const sameAs = [site.links.telegram, site.links.instagram, site.links.telegramChannel].filter(Boolean);
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Person', name: 'Алла Богорятских', url, jobTitle: 'ИИ-агенты и автоматизация для экспертов и бизнеса', sameAs },
+  { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Алла Богорятских — ИИ-агенты и автоматизация', url, description: site.seo.description, areaServed: 'RU', founder: { '@type': 'Person', name: 'Алла Богорятских' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: site.faq.items.filter((f) => strip(f.a)).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) },
+];
 ---
 <Base>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <Header />
-  <main id="main" class="pb-24 md:pb-0">
+  <main id="main">
     <Hero />
     <Bento />
-    <!-- Следующие блоки: Знакомо?, Направления, Когда обращаются, Калькулятор, Услуги, Как это работает, Квиз, Обо мне, Кейсы, FAQ, Контакты -->
-    <section id="contact" class="mx-auto max-w-6xl px-4 py-24 text-center text-muted">
-      <span class="todo">[в работе: блоки 5.3–5.13 и форма заявки]</span>
-    </section>
+    <Pain />
+    <Directions />
+    <When />
+    <CalculatorSection />
+    <Services />
+    <Process />
+    <QuizSection />
+    <About />
+    <Cases />
+    <Faq />
+    <Contact />
   </main>
+  <Footer />
   <StickyTelegram />
 </Base>

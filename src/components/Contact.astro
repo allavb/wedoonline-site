@@ -1,0 +1,25 @@
+---
+import site from '../../content/site.json';
+import LeadForm from '../islands/LeadForm';
+import { typo } from '../lib/typo';
+const c = site.contact;
+const tg = site.links.telegram ? `${site.links.telegram}?utm_source=site&utm_medium=contact` : '';
+const channel = site.links.telegramChannel ? `${site.links.telegramChannel}?utm_source=site&utm_medium=thanks` : '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint || '';
+---
+<section id="contact" class="relative isolate py-16 sm:py-24">
+  <div class="glow absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+    <div class="reveal">
+      <h2 class="font-display text-[28px] leading-tight [text-wrap:balance] sm:text-[40px]" set:html={typo(c.title)} />
+      <p class="mt-5 text-[18px] text-muted">{c.subtitle}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={tg || '#'} data-goal="telegram_click" class="btn btn-primary">Написать в Telegram <span class="arrow" aria-hidden="true">→</span></a>
+        {site.links.whatsapp && <a href={site.links.whatsapp} class="btn btn-ghost">WhatsApp</a>}
+      </div>
+    </div>
+    <div class="reveal">
+      <LeadForm client:visible endpoint={endpoint} placeholder={c.placeholder} thanks={c.thanks} channelCta={c.channelCta} channelUrl={channel} telegramUrl={tg} />
+    </div>
+  </div>
+</section>

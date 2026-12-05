@@ -1,0 +1,32 @@
+---
+import site from '../../content/site.json';
+import SectionTitle from './SectionTitle.astro';
+import { typo } from '../lib/typo';
+const c = site.cases;
+---
+<section id="cases" class="py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4">
+    <SectionTitle title={c.title} subtitle={c.note} />
+    <p class="reveal -mt-6 mb-10"><span class="todo">[уточнить: кейсы реальные или собирательные; разрешения клиентов]</span></p>
+    <div class="grid gap-4 md:grid-cols-2">
+      {c.items.map((k, i) => (
+        <article class="glass card-hover reveal flex flex-col rounded-[28px] p-7" style={`transition-delay:${(i % 2) * 80}ms`}>
+          <h3 class="font-display text-[20px]">{k.title}</h3>
+          {k.context && <p class="mt-1 text-[14px] text-muted">{k.context}</p>}
+          <dl class="mt-5 space-y-4 text-[15px]">
+            <div><dt class="text-[12px] font-semibold uppercase tracking-wider text-accent">Задача</dt><dd class="mt-1" set:html={typo(k.task)} /></div>
+            <div><dt class="text-[12px] font-semibold uppercase tracking-wider text-accent">Что сделали</dt><dd class="mt-1" set:html={typo(k.done)} /></div>
+            <div>
+              <dt class="text-[12px] font-semibold uppercase tracking-wider text-accent">Результат</dt>
+              <dd class="mt-2">
+                {k.results.length ? (
+                  <ul class="space-y-2">{k.results.map((r) => <li class="rounded-2xl bg-accent-soft px-4 py-2 font-semibold" set:html={typo(r)} />)}</ul>
+                ) : <span class="todo">[уточнить: цифры и название клиента — только с разрешения]</span>}
+              </dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

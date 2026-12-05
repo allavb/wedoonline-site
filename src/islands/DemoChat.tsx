@@ -24,7 +24,7 @@ export default function DemoChat({ caption, agentName, agentStatus, messages }: 
   }, [shown]);
 
   return (
-    <figure class="glass relative w-full overflow-hidden rounded-[28px] shadow-[0_30px_80px_-40px_rgba(59,91,253,.45)]">
+    <figure class="glass relative w-full overflow-hidden rounded-[28px] shadow-[0_30px_80px_-30px_rgba(28,31,38,.35)]">
       <figcaption class="flex items-center justify-center gap-2 border-b border-line px-4 py-2 text-[13px] text-muted">
         <span class="size-1.5 rounded-full bg-accent" aria-hidden="true" />
         {caption}
@@ -38,7 +38,7 @@ export default function DemoChat({ caption, agentName, agentStatus, messages }: 
           <div class="text-[12px] text-accent">{typing ? 'печатает…' : agentStatus}</div>
         </div>
       </div>
-      <div class="flex h-[420px] flex-col justify-end gap-3 overflow-hidden p-4" aria-live="polite">
+      <div class="flex h-[330px] flex-col justify-end gap-3 overflow-hidden p-4 [mask-image:linear-gradient(to_bottom,transparent,#000_18%)]" aria-live="polite">
         {messages.slice(0, shown).map((m) => (
           <div key={m.title} class="msg-in max-w-[88%] rounded-2xl rounded-bl-md border border-line bg-surface-solid px-4 py-3 shadow-sm">
             <div class="mb-1 text-[13px] font-semibold text-accent">{m.title}</div>
