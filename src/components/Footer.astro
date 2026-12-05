@@ -16,6 +16,7 @@ const socials = [
     <ul class="flex flex-wrap gap-x-6 gap-y-2">
       {socials.map((s) => <li><a href={s.href} class="hover:text-ink" data-goal={s.label.startsWith('Telegram') ? 'telegram_click' : undefined}>{s.label}</a></li>)}
       <li><a href="/privacy" class="hover:text-ink">Политика обработки персональных данных</a></li>
+      <li><a href="/consent" class="hover:text-ink">Согласие на обработку данных</a></li>
     </ul>
   </div>
 </footer>

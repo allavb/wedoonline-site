@@ -76,7 +76,7 @@ export default function LeadForm({ endpoint, placeholder, thanks, channelCta, ch
       </label>
       <label class="flex items-start gap-3 text-[14px] text-muted">
         <input type="checkbox" name="consent" value="yes" class="mt-0.5 size-5 shrink-0 accent-[var(--accent)]" />
-        <span>Даю согласие на обработку персональных данных в соответствии с <a href="/privacy" class="text-accent underline underline-offset-2">политикой</a></span>
+        <span>Даю <a href="/consent" target="_blank" class="text-accent underline underline-offset-2">согласие на обработку персональных данных</a> и принимаю <a href="/privacy" target="_blank" class="text-accent underline underline-offset-2">политику</a></span>
       </label>
       {err && <p class="text-[14px] font-medium text-[#d14343]" role="alert">{err}</p>}
       {state === 'error' && (

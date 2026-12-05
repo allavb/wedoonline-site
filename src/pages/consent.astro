@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const T = (s: string) => `<span class="todo">[уточнить: ${s}]</span>`;
+const op = `Алле Богорятских, ${T('ИП или самозанятость, ИНН')}`;
+---
+<Base title="Согласие на обработку персональных данных — wedoonline.ru" description="Текст согласия на обработку персональных данных, которое даёт пользователь при отправке заявки на сайте wedoonline.ru.">
+  <Header />
+  <main id="main" class="mx-auto max-w-3xl px-4 pt-32 pb-20">
+    <h1 class="font-display text-[30px] leading-tight sm:text-[40px]">Согласие на обработку персональных данных</h1>
+    <p class="mt-3 text-muted">Редакция от <Fragment set:html={T('дата')} /></p>
+    <div class="mt-10 space-y-6 text-[17px] [&_p]:text-muted [&_li]:ml-5 [&_li]:list-disc [&_li]:text-muted">
+      <p>Отмечая чекбокс в форме на сайте wedoonline.ru, я свободно, своей волей и в своём интересе даю согласие <Fragment set:html={op} /> (далее — оператор) на обработку моих персональных данных на следующих условиях.</p>
+      <p><b class="text-ink">Перечень данных:</b> имя; Telegram-аккаунт или номер телефона; e-mail, если я его указал(а); текст запроса; технические данные (метки UTM, адрес страницы).</p>
+      <p><b class="text-ink">Цель:</b> ответ на мою заявку, обсуждение задачи и подготовка предложения.</p>
+      <p><b class="text-ink">Действия с данными:</b> сбор, запись, систематизация, хранение, уточнение, использование, удаление и уничтожение, с использованием средств автоматизации и без них.</p>
+      <p><b class="text-ink">Срок:</b> согласие действует до достижения цели обработки или до его отзыва.</p>
+      <p><b class="text-ink">Отзыв согласия:</b> я могу отозвать согласие, направив письмо на <Fragment set:html={T('e-mail')} />. Оператор прекращает обработку и удаляет данные в течение 10 рабочих дней, если иное не предусмотрено законом.</p>
+      <p>Подробнее о том, как обрабатываются данные, — в <a href="/privacy" class="text-accent underline underline-offset-2">политике обработки персональных данных</a>.</p>
+    </div>
+  </main>
+  <Footer />
+</Base>
