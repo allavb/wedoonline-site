@@ -130,7 +130,7 @@
     "counterId": "",
     "productionHost": "wedoonline.ru"
   },
-  "formEndpoint": "",
+  "formEndpoint": "/api/lead",
   "pain": {
     "title": "Знакомо?",
     "items": [
