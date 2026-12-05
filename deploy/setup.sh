@@ -21,8 +21,8 @@ cp deploy/wedoonline-lead.service /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now wedoonline-lead
 
+caddy validate --config deploy/Caddyfile --adapter caddyfile
 cp /etc/caddy/Caddyfile "/etc/caddy/Caddyfile.bak-$(date +%F-%H%M)"
-cp deploy/Caddyfile.test /etc/caddy/Caddyfile
-caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+cp deploy/Caddyfile /etc/caddy/Caddyfile
 systemctl reload caddy
 echo "Готово. Откройте http://$(hostname -I | awk '{print $1}')/"
