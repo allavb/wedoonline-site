@@ -6,27 +6,32 @@ import { typo } from '../lib/typo';
 import photo from '../assets/alla-hero.png';
 const h = site.hero;
 ---
-<section class="relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 lg:pb-28">
+<section class="relative isolate overflow-hidden pt-24 pb-16 sm:pt-36 lg:pb-28">
   <div class="glow absolute inset-0 -z-10" data-parallax aria-hidden="true"></div>
   <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
 
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-[1.3fr_1fr] lg:gap-8">
     <div>
-      <p class="mb-5 max-w-lg text-[12px] font-semibold uppercase tracking-[0.14em] text-accent sm:text-[13px]">{h.eyebrow}</p>
-      <h1 class="font-display text-[32px] leading-[1.14] [text-wrap:balance] sm:text-[46px] lg:text-[56px]" set:html={typo(h.title)} />
-      <p class="mt-6 max-w-xl text-[17px] text-muted sm:text-[19px]" set:html={typo(h.subtitle)} />
-      <div class="mt-9 flex flex-wrap gap-3">
+      <!-- Мобильная версия: фото на первом экране -->
+      <div class="relative mb-6 h-[230px] overflow-hidden rounded-[28px] bg-[#e8ecff] sm:h-[300px] lg:hidden">
+        <Image src={photo} alt={h.photoAlt} widths={[400, 720]} sizes="92vw" loading="eager" fetchpriority="high" class="h-full w-full object-cover" style="object-position: 50% 14%" />
+        <p class="glass absolute bottom-3 left-3 rounded-full px-3.5 py-1.5 text-[13px] font-semibold">Алла Богорятских</p>
+      </div>
+      <p class="mb-5 hidden max-w-lg lg:block text-[12px] font-semibold uppercase tracking-[0.14em] text-accent sm:text-[13px]">{h.eyebrow}</p>
+      <h1 class="font-display text-[28px] leading-[1.14] min-[400px]:text-[30px] [text-wrap:balance] sm:text-[46px] lg:text-[56px]" set:html={typo(h.title)} />
+      <p class="mt-4 max-w-xl text-[16px] text-muted sm:mt-6 sm:text-[19px]" set:html={typo(h.subtitle)} />
+      <div class="mt-6 flex flex-wrap gap-3 sm:mt-9">
         <a href={h.primaryCta.href} class="btn btn-primary">{h.primaryCta.label} <span class="arrow" aria-hidden="true">→</span></a>
         <a href={h.secondaryCta.href} class="btn btn-ghost">{h.secondaryCta.label} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
 
-    <div class="relative mx-auto w-full max-w-md pb-24 sm:pb-28 lg:max-w-none lg:pb-16">
-      <div class="relative w-[82%] overflow-hidden rounded-[32px] bg-[#e8ecff] lg:w-[80%]" data-parallax-slow>
-        <Image src={photo} alt={h.photoAlt} widths={[360, 540, 690]} sizes="(min-width: 1024px) 380px, 80vw" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full object-cover object-top" />
+    <div class="relative mx-auto w-full max-w-md lg:max-w-none lg:pb-16">
+      <div class="relative hidden w-[80%] overflow-hidden rounded-[32px] bg-[#e8ecff] lg:block" data-parallax-slow>
+        <Image src={photo} alt={h.photoAlt} widths={[360, 540, 690]} sizes="(min-width: 1024px) 380px, 80vw" loading="lazy" class="aspect-[4/5] w-full object-cover object-top" />
       </div>
       <!-- Демо-чат в правом нижнем углу фото, не перекрывает лицо -->
-      <div class="absolute right-0 bottom-0 z-10 w-[64%] sm:w-[60%] lg:-right-4 lg:w-[56%]">
+      <div class="z-10 w-full lg:absolute lg:-right-4 lg:bottom-0 lg:w-[56%]">
         <DemoChat client:visible {...site.demoChat} compact />
       </div>
     </div>
