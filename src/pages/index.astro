@@ -21,11 +21,29 @@ import site from '../../content/site.json';
 const strip = (s: string) => s.replace(/\s*\[уточнить[^\]]*\]/g, '').trim();
 const url = 'https://wedoonline.ru/';
 const sameAs = [site.links.telegram, site.links.instagram, site.links.telegramChannel].filter(Boolean);
-const ld = [
-  { '@context': 'https://schema.org', '@type': 'Person', name: 'Алла Богорятских', url, jobTitle: 'ИИ-агенты и автоматизация для экспертов и бизнеса', sameAs },
-  { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Алла Богорятских — ИИ-агенты и автоматизация', url, description: site.seo.description, areaServed: 'RU', founder: { '@type': 'Person', name: 'Алла Богорятских' } },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: site.faq.items.filter((f) => strip(f.a)).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) },
-];
+const person = {
+  '@type': 'Person', '@id': url + '#alla', name: 'Алла Богорятских', url, image: url + 'og.png',
+  jobTitle: 'ИИ-агенты и автоматизация для экспертов и бизнеса',
+  knowsAbout: ['ИИ-агенты', 'автоматизация бизнес-процессов', 'дашборды и аналитика', 'Telegram-боты', 'воронки продаж', 'внедрение ИИ в малый бизнес'],
+  sameAs,
+};
+const price = (p: string) => { const m = p.match(/(\d[\d\s]*)/); return m ? Number(m[1].replace(/\s/g, '')) : undefined; };
+const offers = (site.services.items as any[]).filter((s) => s.price).map((s) => ({
+  '@type': 'Offer',
+  itemOffered: { '@type': 'Service', name: s.title, description: strip(s.text) },
+  priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'USD', ...(s.price.startsWith('от') ? { minPrice: price(s.price) } : { price: price(s.price) }) },
+}));
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': url + '#site', url, name: site.seo.siteName, inLanguage: 'ru', publisher: { '@id': url + '#alla' } },
+    person,
+    { '@type': 'ProfessionalService', '@id': url + '#service', name: site.seo.siteName, url, description: site.seo.description, image: url + 'og.png', areaServed: 'RU', availableLanguage: 'ru', founder: { '@id': url + '#alla' },
+      knowsAbout: person.knowsAbout,
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Услуги', itemListElement: offers } },
+    { '@type': 'FAQPage', mainEntity: site.faq.items.filter((f) => strip(f.a)).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) },
+  ],
+};
 ---
 <Base>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />

@@ -25,6 +25,13 @@ node scripts/og.mjs  # пересобрать OG-картинку public/og.png
 Ключи бота и почты задаются в переменных окружения функции, в репозиторий не попадают.
 Пока адрес не задан, форма честно говорит «не получилось отправить» и предлагает написать в Telegram.
 
+## SEO и ИИ-индексация
+- Весь текст страницы отдаётся готовым HTML (статическая сборка), без зависимости от JavaScript — его читают и поисковики, и ИИ-краулеры.
+- `robots.txt` (src/pages/robots.txt.ts) открывает сайт всем, в том числе явно GPTBot, ClaudeBot, PerplexityBot, Google-Extended, YandexBot и другим. Для Яндекса — Clean-param, чтобы UTM не плодили дубли.
+- `llms.txt` (src/pages/llms.txt.ts) — краткая выжимка о вас и услугах для ИИ-ассистентов, собирается из `content/site.json` автоматически.
+- schema.org: WebSite, Person, ProfessionalService с каталогом услуг и ценами, FAQPage.
+- title, description, Open Graph, канонический URL, sitemap.
+
 ## Цели Метрики
 `form_sent` — заявка отправлена, `telegram_click` — клик по ссылке на Telegram, `quiz_done` — квиз пройден, `calc_used` — калькулятор использован.
 

@@ -27,6 +27,14 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Алла Богорятских — ИИ-агенты и автоматизация для экспертов и бизнеса" />
+    <meta property="og:site_name" content={site.seo.siteName} />
+    <meta name="author" content="Алла Богорятских" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+    {site.seo.verification.yandex && <meta name="yandex-verification" content={site.seo.verification.yandex} />}
+    {site.seo.verification.google && <meta name="google-site-verification" content={site.seo.verification.google} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
