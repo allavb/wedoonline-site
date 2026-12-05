@@ -39,9 +39,13 @@
   color-scheme: dark;
 }
 
+/* Метрически подогнанные запасные шрифты, чтобы при загрузке веб-шрифтов вёрстка не прыгала */
+@font-face { font-family: "Unbounded Fallback"; src: local("Arial"); size-adjust: 128%; ascent-override: 76%; descent-override: 19%; line-gap-override: 0%; }
+@font-face { font-family: "Manrope Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 102%; descent-override: 29%; line-gap-override: 0%; }
+
 @theme {
-  --font-display: "Unbounded Variable", system-ui, sans-serif;
-  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-display: "Unbounded Variable", "Unbounded Fallback", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Manrope Fallback", system-ui, sans-serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-solid: var(--surface-solid);

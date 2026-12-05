@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import site from '../../content/site.json';
 import CookieBanner from '../components/CookieBanner.astro';
+import unbCyr from '@fontsource-variable/unbounded/files/unbounded-cyrillic-wght-normal.woff2?url';
+import manCyr from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
 
 interface Props { title?: string; description?: string; noindex?: boolean; }
 const { title = site.seo.title, description = site.seo.description, noindex = false } = Astro.props;
@@ -19,6 +21,8 @@ const ogImage = new URL('/og.png', Astro.site);
     {noindex && <meta name="robots" content="noindex" />}
     <slot name="head" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={unbCyr} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manCyr} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />

@@ -6,6 +6,6 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://wedoonline.ru',
   integrations: [preact(), sitemap()],
-  build: { assets: 'assets' },
+  build: { assets: 'assets', inlineStylesheets: 'always' },
   vite: { plugins: [tailwindcss()] },
 });
