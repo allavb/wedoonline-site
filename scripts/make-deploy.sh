@@ -15,7 +15,7 @@ if git ls-remote --exit-code origin deploy >/dev/null 2>&1; then
 else
   git worktree add -f --detach /tmp/wd-deploy && (cd /tmp/wd-deploy && git checkout -q --orphan deploy)
 fi
-cd /tmp/wd-deploy && git rm -rq . 2>/dev/null || true
+cd /tmp/wd-deploy && git rm -rqf --ignore-unmatch . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -r "$tmp"/. .
 git add -A && git commit -qm "deploy from $rev" && git push -q origin deploy
 cd "$root" && git worktree remove -f /tmp/wd-deploy
