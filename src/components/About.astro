@@ -25,7 +25,7 @@ const a = site.about;
         ))}
       </ul>
       <p class="reveal mt-6 rounded-3xl border border-line bg-accent-soft/60 p-5 text-[17px]" set:html={typo(a.story)} />
-      <h3 class="mt-8 mb-3 text-[15px] font-semibold text-muted">{a.toolsTitle} <span class="todo">[уточнить: финальный список]</span></h3>
+      <h3 class="mt-8 mb-3 text-[15px] font-semibold text-muted">{a.toolsTitle}</h3>
       <ul class="flex flex-wrap gap-2">
         {a.tools.map((t) => <li class="rounded-full border border-line bg-surface px-4 py-1.5 text-[14px]">{t}</li>)}
       </ul>

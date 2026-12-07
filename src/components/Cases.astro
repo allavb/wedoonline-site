@@ -7,7 +7,7 @@ const c = site.cases;
 <section id="cases" class="py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4">
     <SectionTitle title={c.title} subtitle={c.note} />
-    <p class="reveal -mt-6 mb-10"><span class="todo">[уточнить: кейсы реальные или собирательные; разрешения клиентов]</span></p>
+    {c.disclaimer && <p class="reveal -mt-6 mb-10 text-[13px] text-muted">{c.disclaimer}</p>}
     <div class="grid gap-4 md:grid-cols-2">
       {c.items.map((k, i) => (
         <article class="glass card-hover reveal flex flex-col rounded-[28px] p-7" style={`transition-delay:${(i % 2) * 80}ms`}>
@@ -21,7 +21,7 @@ const c = site.cases;
               <dd class="mt-2">
                 {k.results.length ? (
                   <ul class="space-y-2">{k.results.map((r) => <li class="rounded-2xl bg-accent-soft px-4 py-2 font-semibold" set:html={typo(r)} />)}</ul>
-                ) : <span class="todo">[уточнить: цифры и название клиента — только с разрешения]</span>}
+                ) : null}
               </dd>
             </div>
           </dl>

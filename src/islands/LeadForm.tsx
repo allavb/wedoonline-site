@@ -55,7 +55,7 @@ export default function LeadForm({ endpoint, placeholder, thanks, channelCta, ch
         <h3 class="font-display text-[24px]">{thanks}</h3>
         {channelUrl
           ? <a href={channelUrl} class="btn btn-ghost mt-6">{channelCta} <span class="arrow" aria-hidden="true">→</span></a>
-          : <p class="mt-4"><span class="todo">[уточнить: ссылка на Telegram-канал]</span></p>}
+          : null}
       </div>
     );
   }
@@ -80,7 +80,7 @@ export default function LeadForm({ endpoint, placeholder, thanks, channelCta, ch
       </label>
       {err && <p class="text-[14px] font-medium text-[#d14343]" role="alert">{err}</p>}
       {state === 'error' && (
-        <p class="text-[14px]" role="alert">Не получилось отправить заявку. Напишите мне в <a href={telegramUrl} class="text-accent underline">Telegram</a> — отвечу там. {!endpoint && <span class="todo">[уточнить: куда слать заявки]</span>}</p>
+        <p class="text-[14px]" role="alert">Не получилось отправить заявку. Напишите мне в <a href={telegramUrl} class="text-accent underline">Telegram</a> — отвечу там.</p>
       )}
       <button type="submit" disabled={state === 'sending'} class="btn btn-primary w-full justify-center disabled:opacity-60">
         {state === 'sending' ? 'Отправляю…' : 'Отправить заявку'} <span class="arrow" aria-hidden="true">→</span>
